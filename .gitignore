@@ -1,0 +1,22 @@
+# Virtual environments
+myenv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+
+# Vector database
+vectorstore/
+
+# Downloaded images
+downloads/
+
+# Python cache
+.pytest_cache/
+
+# VS Code
+.vscode/
