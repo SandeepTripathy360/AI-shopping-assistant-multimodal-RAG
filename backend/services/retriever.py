@@ -102,12 +102,14 @@ class ProductRetriever:
         # -----------------------------
         # Retrieve from Chroma
         # -----------------------------
+        print("CHROMA FILTER:", chroma_filter)
 
         results = self.vectorstore.similarity_search_with_score(
             query=query,
             k=k,
             filter=chroma_filter if chroma_filter else None
         )
+        print("Retrieved:", len(results))
         # -----------------------------
         # Apply Exclusion Filters
         # -----------------------------

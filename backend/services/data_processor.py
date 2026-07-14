@@ -395,13 +395,19 @@ Average Sentiment:
 ================ IMAGE CAPTIONS ================
 
 (To be generated during image processing)
-"""
+"""     
+            brand = row["brand_name"]
 
+            brand = (
+                brand.replace("Brand:", "")
+                    .replace("Store", "")
+                    .strip()
+)
             metadata = {
 
                 "asin": row["asin"],
 
-                "brand": row["brand_name"],
+                "brand": brand,
 
                 "main_category": main_category,
 

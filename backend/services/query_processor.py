@@ -44,25 +44,25 @@ Extract:
 
 Rules:
 
+Rules:
+
 1. Return ONLY valid JSON.
-
-2. If a field is missing return null.
-
-3. If the user asks FOR a brand,
+2. If a field is missing, return null.
+3. If the user explicitly asks FOR a brand,
 put it in include_brand.
-
-4. If the user asks to avoid a brand,
+4. If the user explicitly asks to avoid a brand,
 put it in exclude_brand.
-
-5. If the user asks FOR a category,
+5. If the user explicitly asks FOR a category,
 put it in include_category.
-
-6. If the user asks to avoid a category,
+6. If the user explicitly asks to avoid a category,
 put it in exclude_category.
+7. Never guess or infer a category.
+8. Never guess or infer a brand.
+9. Remove all filters from the semantic query.
+10. Keep only the search intent inside "query".
+11. Only populate include_category if the user explicitly mentions a product category.
 
-7. Remove filters from the semantic query.
-
-8. Keep only the search intent inside "query".
+12. If the user asks only for a brand or only for products, include_category must be null.
 
 Valid categories are:
 
@@ -106,6 +106,101 @@ Output:
     "min_price":80,
     "max_price":null,
     "min_rating":null
+}}
+
+Example 3
+
+User:
+
+Suggest me shirts
+
+Output:
+
+{{
+    "query":"shirts",
+    "include_brand":null,
+    "exclude_brand":null,
+    "include_category":"Shirts",
+    "exclude_category":null,
+    "min_price":null,
+    "max_price":null,
+    "min_rating":null
+}}
+
+Example 4
+
+User:
+
+Suggest Nike products
+
+Output:
+
+{{
+    "query":"products",
+    "include_brand":"Nike",
+    "exclude_brand":null,
+    "include_category":null,
+    "exclude_category":null,
+    "min_price":null,
+    "max_price":null,
+    "min_rating":null
+}}
+
+Example 5
+
+User:
+
+Suggest polo shirts other than Nike under $30
+
+Output:
+
+{{
+    "query":"polo shirts",
+    "include_brand":null,
+    "exclude_brand":"Nike",
+    "include_category":"Polos",
+    "exclude_category":null,
+    "min_price":null,
+    "max_price":30,
+    "min_rating":null
+}}
+
+Example 6
+
+User:
+
+Show me products under $20
+
+Output:
+
+{{
+    "query":"products",
+    "include_brand":null,
+    "exclude_brand":null,
+    "include_category":null,
+    "exclude_category":null,
+    "min_price":null,
+    "max_price":20,
+    "min_rating":null
+}}
+
+Example 7
+
+User:
+
+Recommend products with at least 4.5 stars
+
+Output:
+
+{{
+    "query":"products",
+    "include_brand":null,
+    "exclude_brand":null,
+    "include_category":null,
+    "exclude_category":null,
+    "min_price":null,
+    "max_price":null,
+    "min_rating":4.5
 }}
 
 User Query:
